@@ -34,27 +34,30 @@ window.addEventListener('scroll', throttle(handleScroll, 100));
 // Run scroll check on page load
 document.addEventListener('DOMContentLoaded', handleScroll);
 
-// Mobile menu functionality
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('active');
-});
-
-// Close menu when clicking a nav link
-navLinksItems.forEach(item => {
-    item.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('active');
+// Mobile menu functionality (only if the page has a hamburger button;
+// without this guard the script stopped here and the contact form never loaded)
+if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('active');
     });
-});
 
-// Close menu when clicking outside
-document.addEventListener('click', (e) => {
-    if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('active');
-    }
-});
+    // Close menu when clicking a nav link
+    navLinksItems.forEach(item => {
+        item.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+        }
+    });
+}
 
 // Smooth Scrolling
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -150,8 +153,11 @@ function showNotification(message, type = 'success') {
 }
 
 // Close notification on button click
-document.querySelector('.notification-close').addEventListener('click', () => {
-    document.getElementById('notification').classList.remove('show');
+// (Delegated: the notification markup comes after this script in index.html.)
+document.addEventListener('click', (e) => {
+    if (e.target.closest('.notification-close')) {
+        document.getElementById('notification').classList.remove('show');
+    }
 });
 
 // Contact Form Functionality
