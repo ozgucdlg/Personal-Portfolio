@@ -6,43 +6,51 @@ A professional portfolio website showcasing my skills, projects, and experience 
 
 ## Overview
 
-A fast, modern, single-page portfolio built with plain HTML, CSS and JavaScript — no frameworks, no CDNs, no build step.
+This portfolio website serves as a showcase of my programming skills, projects, and professional background. It features a clean, responsive design with smooth animations and an intuitive user interface.
 
 ## Features
 
-- **Dark-first design with a light theme** — follows the system setting, remembers the visitor's choice, and animates the switch with the View Transitions API
-- **Command menu** — press `⌘K` / `Ctrl+K` (or `/`) to jump to a section, switch theme, download the résumé or open social links
-- **Bento-grid About section** with animated counters that are derived from the page (they update automatically when you add a project or post)
-- **Filterable projects** (All, AI, Backend, Full stack, Java) with cursor-following spotlight cards
-- **Writing section** linking to Medium articles
-- **Contact form** powered by EmailJS, loaded only when someone starts typing
-- **Mobile navigation**, scroll progress bar, reveal-on-scroll animations and a tech-stack marquee
-- **Accessible and lightweight** — semantic HTML, keyboard support, skip link, `prefers-reduced-motion` support, self-hosted fonts and inline SVG icons
+- **Responsive Design**: Looks great on all devices, from mobile to desktop
+- **Animated Elements**: Smooth animations using AOS (Animate On Scroll)
+- **Dynamic Typing Effect**: Showcases multiple skills with a typewriter effect
+- **Project Showcase**: Detailed project cards with descriptions and links
+- **Blog Section**: Shareable articles about development topics
+- **Contact Form**: Easy way for visitors to get in touch
+- **Resume Download**: One-click resume download option
 
 ## Technologies Used
 
-- **HTML5 / CSS3** — custom properties, CSS grid, `backdrop-filter`, `<dialog>` styling
-- **Vanilla JavaScript** — IntersectionObserver, `<dialog>`, View Transitions API
-- **Fonts** — Inter and JetBrains Mono, self-hosted under the SIL Open Font License (`assets/fonts`)
-- **EmailJS** — contact form delivery
+- **HTML5/CSS3**: For structure and styling
+- **JavaScript**: For interactive elements
+- **Bootstrap**: For responsive layout components
+- **Font Awesome**: For icons
+- **AOS Library**: For scroll animations
 
-## Run locally
+## Setup and Installation
 
-```
-git clone https://github.com/ozgucdlg/Personal-Portfolio.git
-cd Personal-Portfolio
-python3 -m http.server 8080
-```
+1. Clone this repository:
+   ```
+   git clone https://github.com/ozgucdlg/Personal-Portfolio.git
+   ```
 
-Then open http://localhost:8080 (VS Code Live Server works too).
+2. Navigate to the project directory:
+   ```
+   cd Personal-Portfolio
+   ```
 
-## Customizing
+3. Open the project in your browser:
+   - You can use a local development server like Live Server for VS Code
+   - Or simply open the index.html file in your browser
 
-- **Projects:** copy an `<article class="card project">` block in `index.html` and set `data-tags` (`ai`, `backend`, `fullstack`, `java`) so the filters pick it up
-- **Articles:** add an `<li>` to the `.post-list` in the Writing section
-- **Résumé:** replace the PDF in `assets/images/profile/` and update its link in `index.html` and `js/main.js`
-- **Hero rotating words:** edit the `words` array in `js/main.js`
-- **Colors:** change `--accent-1`, `--accent-2` and `--accent-3` at the top of `css/style.css`
+## Usage
+
+This portfolio template can be customized by:
+
+1. Replacing the profile image in the assets folder
+2. Updating project information in projects.html
+3. Modifying personal details and skills in index.html
+4. Adding blog posts in blogs.html
+5. Updating the contact information in contact.html
 
 ## Contact
 
