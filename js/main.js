@@ -169,7 +169,7 @@
   let emailjsReady;
   const loadEmailJS = () => emailjsReady ??= new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+    s.src = 'js/vendor/emailjs-4.4.1.min.js'; // self-hosted: no CDN to be blocked
     s.onload = () => { window.emailjs.init({ publicKey: EMAILJS.publicKey }); resolve(window.emailjs); };
     s.onerror = () => { emailjsReady = null; reject(new Error('EmailJS failed to load')); };
     document.head.appendChild(s);
@@ -203,8 +203,10 @@
         form.reset();
         showToast("Thanks! Your message is on its way — I'll reply soon.");
       } catch (err) {
-        console.error('EmailJS error:', err);
-        showToast('Something went wrong. Please try again or reach me on LinkedIn.', 'error');
+        // EmailJS rejects with { status, text }; surface it so problems are easy to diagnose.
+        const detail = err && err.status ? `${err.status}: ${err.text}` : (err && err.message) || String(err);
+        console.error('[contact form] EmailJS send failed —', detail, err);
+        showToast(`Message not sent (${detail}). Please try again or reach me on LinkedIn.`, 'error');
       } finally {
         btn.disabled = false;
         label.textContent = original;
